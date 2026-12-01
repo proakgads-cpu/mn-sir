@@ -1,1 +1,282 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101b19">
+<meta name="description" content="Trade With Munaaf offers stock market education, chart basics and financial risk awareness in Telugu and English.">
+<title>Trade With Munaaf | Stock Market Education</title>
 
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window,document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1112845364897990');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1112845364897990&ev=PageView&noscript=1"
+alt=""></noscript>
+<!-- End Meta Pixel Code -->
+
+<style>
+:root{
+  --bg:#101b19;
+  --panel:#182724;
+  --mint:#a7e3c4;
+  --gold:#f1d49b;
+  --white:#f7faf5;
+  --muted:#b9c7bf;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Noto Sans Telugu","Nirmala UI","Segoe UI",Arial,sans-serif}
+body{background:var(--bg);color:var(--white);-webkit-font-smoothing:antialiased}
+.screen{
+  min-height:100vh;min-height:100svh;min-height:100dvh;
+  display:flex;align-items:center;justify-content:center;
+  padding:10px;
+  background:
+    radial-gradient(ellipse at 5% 8%,#5a98743b,transparent 43%),
+    radial-gradient(ellipse at 100% 100%,#c69b4c20,transparent 45%),
+    linear-gradient(145deg,#14231f,#0c1515 72%);
+}
+.card{
+  width:100%;max-width:390px;text-align:center;
+  padding:clamp(12px,2.3vh,22px) 17px 13px;
+  border:1px solid #a7e3c43d;border-radius:24px;
+  background:linear-gradient(150deg,#20362fdc,#14201fed);
+  box-shadow:0 20px 55px #0008,inset 0 1px #ffffff12;
+}
+.logo{
+  width:clamp(64px,11vh,88px);height:clamp(64px,11vh,88px);
+  margin:0 auto 9px;border:2px solid var(--mint);border-radius:50%;
+  overflow:hidden;display:grid;place-items:center;
+  background:linear-gradient(140deg,#345d4c,#20372f);
+  box-shadow:0 0 22px #a7e3c43d;
+}
+.logo img{width:100%;height:100%;object-fit:cover}
+.logo span{display:none;color:var(--gold);font-size:25px;font-weight:900}
+.eyebrow{
+  display:inline-block;margin:0 0 6px;padding:5px 10px;
+  border:1px solid #a7e3c44a;border-radius:20px;
+  color:var(--mint);font-size:9px;font-weight:800;letter-spacing:.8px;
+}
+h1{margin:0;font-size:clamp(25px,7.5vw,34px);line-height:1.15;letter-spacing:-.5px}
+h1 span{color:var(--mint)}
+.telugu{margin:9px auto 5px;color:var(--gold);font-size:clamp(13px,3.8vw,16px);font-weight:750;line-height:1.5}
+.description{max-width:320px;margin:0 auto 12px;color:#d0d9d2;font-size:12px;line-height:1.5}
+.topics{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 13px}
+.topic{padding:6px 9px;border:1px solid #a7e3c42c;border-radius:10px;background:#a7e3c40b;color:#e1f2e7;font-size:10px;font-weight:700}
+.cta{
+  display:flex;min-height:53px;align-items:center;justify-content:center;
+  width:100%;padding:11px 10px;border:1px solid #e4f6e9;border-radius:14px;
+  background:linear-gradient(110deg,#d6f0df,#a7e3c4);
+  color:#173127;text-decoration:none;text-align:center;
+  font-size:clamp(12px,3.5vw,14px);font-weight:900;line-height:1.3;
+  box-shadow:0 0 20px #a7e3c43d;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.cta:focus-visible,.legal-links button:focus-visible{outline:3px solid white;outline-offset:3px}
+.timer{margin:8px 0 0;color:#aebbb3;font-size:10px}
+.timer strong{color:#c9d8cf;font-size:12px;font-variant-numeric:tabular-nums}
+.disclaimer{margin:11px 0 0;padding-top:9px;border-top:1px solid #ffffff1c;color:#b9c7bf;font-size:9px;line-height:1.45}
+.disclaimer b{color:var(--gold)}
+.legal-links{display:flex;justify-content:center;gap:15px;margin-top:8px}
+.legal-links button{padding:2px;border:0;background:none;color:#c6d8cd;text-decoration:underline;font:inherit;font-size:9px;cursor:pointer}
+.modal[hidden]{display:none}
+.modal{
+  position:fixed;inset:0;z-index:5;padding:16px;
+  display:flex;align-items:center;justify-content:center;
+  background:#06100edb;
+}
+.dialog{
+  width:min(100%,480px);max-height:85dvh;overflow:auto;
+  padding:18px;border:1px solid #a7e3c44a;border-radius:18px;
+  background:#182724;color:var(--white);box-shadow:0 20px 60px #0009;
+}
+.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dialog h2{margin:0;color:var(--mint);font-size:19px}
+.close{
+  padding:6px 10px;border:1px solid #ffffff35;border-radius:9px;
+  background:#ffffff0c;color:var(--white);font-size:13px;cursor:pointer;
+}
+.dialog p,.dialog li{color:#d0d9d2;font-size:13px;line-height:1.6}
+.dialog h3{margin:16px 0 4px;color:var(--gold);font-size:14px}
+@media(max-height:650px){
+  .card{padding-top:10px;padding-bottom:9px}
+  .logo{width:58px;height:58px;margin-bottom:6px}
+  .eyebrow{margin-bottom:4px;padding:4px 9px}
+  h1{font-size:25px}
+  .telugu{margin-top:6px;font-size:13px}
+  .description{margin-bottom:8px;font-size:11px}
+  .topics{margin-bottom:9px}
+  .topic{padding:5px 7px}
+  .cta{min-height:47px}
+  .disclaimer{margin-top:8px;padding-top:7px;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+
+<body>
+<main class="screen">
+  <section class="card" aria-label="Trade With Munaaf stock market education">
+    <div class="logo">
+      <img src="munaaf.jpg" alt="Trade With Munaaf logo" width="88" height="88"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <span aria-hidden="true">TM</span>
+    </div>
+
+    <p class="eyebrow">TELUGU + ENGLISH LEARNING</p>
+    <h1>Trade With<br><span>Munaaf</span></h1>
+
+    <p class="telugu">స్టాక్ మార్కెట్‌ను సులభంగా నేర్చుకోండి</p>
+    <p class="description">
+      Learn market basics, chart concepts and financial risk awareness
+      through educational content in Telugu and English.
+    </p>
+
+    <div class="topics" aria-label="Educational topics">
+      <span class="topic">📊 Chart Basics</span>
+      <span class="topic">📘 Market Concepts</span>
+      <span class="topic">🛡️ Risk Awareness</span>
+    </div>
+
+    <a class="cta" id="joinBtn" href="https://t.me/+Cn7LxezoM-s2OGJl">
+      JOIN FREE TELEGRAM CHANNEL
+    </a>
+
+    <p class="timer" id="timerText">
+      Telegramకి వెళ్తోంది · <strong id="seconds">5</strong>s
+    </p>
+
+    <p class="disclaimer">
+      <b>Disclaimer / గమనిక:</b>
+      Educational purposes only. ఇది పెట్టుబడి సలహా, buy/sell recommendation
+      లేదా trading signal కాదు. మార్కెట్‌లో నష్టపోయే ప్రమాదం ఉంటుంది.
+      లాభాలు హామీ చేయబడవు.
+    </p>
+
+    <nav class="legal-links" aria-label="Legal information">
+      <button type="button" data-open="privacyModal">Privacy Policy</button>
+      <button type="button" data-open="termsModal">Terms</button>
+    </nav>
+  </section>
+</main>
+
+<div class="modal" id="privacyModal" role="dialog" aria-modal="true"
+     aria-labelledby="privacyTitle" hidden>
+  <section class="dialog">
+    <div class="dialog-head">
+      <h2 id="privacyTitle">Privacy Policy</h2>
+      <button class="close" type="button" data-close aria-label="Close">Close</button>
+    </div>
+    <p><b>Trade With Munaaf</b> provides educational information about stock market concepts. This page explains what may be processed when you visit or use its Telegram link.</p>
+    <h3>Information and tracking</h3>
+    <p>This page does not ask you to submit personal details. Meta Pixel may process browser, device, page-view and button-interaction data to measure page activity. The page sends a PageView event when loaded and a Subscribe event when you click the Telegram button. The five-second redirect does not send a Pixel event.</p>
+    <h3>Third-party services</h3>
+    <p>Meta and Telegram operate their own services and privacy practices. If you follow the Telegram link, your use of Telegram is governed by Telegram’s terms and privacy policy. This page does not control information those services collect.</p>
+    <h3>Use and choices</h3>
+    <p>Pixel information may be used to understand page engagement and advertising performance. You can leave the page before the automatic redirect or adjust cookies and tracking through your browser and applicable platform settings.</p>
+    <h3>Data retention and contact</h3>
+    <p>Data handled by Meta or Telegram is subject to their retention practices. For questions about this page, contact the page operator through the linked Telegram channel. This policy may be updated if the page or its tracking changes.</p>
+  </section>
+</div>
+
+<div class="modal" id="termsModal" role="dialog" aria-modal="true"
+     aria-labelledby="termsTitle" hidden>
+  <section class="dialog">
+    <div class="dialog-head">
+      <h2 id="termsTitle">Terms of Use</h2>
+      <button class="close" type="button" data-close aria-label="Close">Close</button>
+    </div>
+    <h3>Educational content only</h3>
+    <p>Content from Trade With Munaaf is for general education and awareness. It is not personalized financial, investment, tax or legal advice, nor a recommendation to buy or sell any security or other asset.</p>
+    <h3>Market risk</h3>
+    <p>Stocks and other market instruments involve risk, including loss of some or all invested capital. Past performance does not predict future results. No profit, accuracy or outcome is promised. Make independent decisions and consult a qualified adviser if needed.</p>
+    <h3>Telegram and third-party links</h3>
+    <p>The Telegram button opens a third-party service. Telegram access, availability and its content are governed by Telegram’s terms. This page is not responsible for third-party services or content.</p>
+    <h3>Acceptable use and changes</h3>
+    <p>Use the educational material lawfully and at your own discretion. These terms may be updated when the page or its services change. By using this page or following its link, you acknowledge these terms.</p>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  const destination = "https://t.me/+Cn7LxezoM-s2OGJl";
+  const durationSeconds = 5;
+  const button = document.getElementById("joinBtn");
+  const secondsNode = document.getElementById("seconds");
+  const timerText = document.getElementById("timerText");
+  let stopped = false;
+  const deadline = Date.now() + durationSeconds * 1000;
+
+  function stopTimer(){
+    stopped = true;
+    clearInterval(interval);
+  }
+
+  // Subscribe fires only when the visitor clicks the CTA.
+  button.addEventListener("click",function(){
+    stopTimer();
+    if(typeof window.fbq === "function"){
+      window.fbq("track","Subscribe");
+    }
+    // Let the Telegram link open immediately.
+  });
+
+  // The automatic redirect intentionally sends no Pixel event.
+  function updateCountdown(){
+    if(stopped)return;
+    const remaining = Math.max(0,Math.ceil((deadline-Date.now())/1000));
+    secondsNode.textContent = remaining;
+    if(remaining === 0){
+      stopTimer();
+      timerText.textContent = "Telegramకి వెళ్తోంది…";
+      window.location.assign(destination);
+    }
+  }
+
+  const interval = setInterval(updateCountdown,150);
+  updateCountdown();
+
+  // Simple, scrollable legal dialogs.
+  document.querySelectorAll("[data-open]").forEach(function(button){
+    button.addEventListener("click",function(){
+      const modal = document.getElementById(button.dataset.open);
+      modal.hidden = false;
+      modal.querySelector(".close").focus();
+    });
+  });
+
+  document.querySelectorAll("[data-close]").forEach(function(button){
+    button.addEventListener("click",function(){
+      button.closest(".modal").hidden = true;
+    });
+  });
+
+  document.querySelectorAll(".modal").forEach(function(modal){
+    modal.addEventListener("click",function(event){
+      if(event.target === modal)modal.hidden = true;
+    });
+  });
+
+  document.addEventListener("keydown",function(event){
+    if(event.key === "Escape"){
+      document.querySelectorAll(".modal:not([hidden])").forEach(function(modal){
+        modal.hidden = true;
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
